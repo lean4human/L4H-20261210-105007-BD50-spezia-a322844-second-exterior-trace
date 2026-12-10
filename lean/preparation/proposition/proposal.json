@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $n\\in\\mathbb{N}$ with $n>1$.",
+      "id": "natural-orders",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $M(n)$ be the $n\\times n$ integer matrix whose entries, with $1\\le i,j\\le n$, are\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ odd},\\\\\nni-j+1, & i\\text{ even}.\n\\end{cases}\n$$",
+      "id": "serpentine-matrix",
+      "lean_fragment": "def speziaA322844Matrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  if Odd (i.val + 1) then\n    ((j.val : ℤ) + 1) + (n : ℤ) * (((i.val : ℤ) + 1) - 1)\n  else\n    (n : ℤ) * ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\frac{n^2}{12}\\left(3(1+n^2)-2(2+n^2)(n\\bmod 2)\\right).",
+      "id": "sequence-formula",
+      "lean_fragment": "def speziaA322844Value (n : ℕ) : ℚ :=\n  (1 / 12 : ℚ) * (n : ℚ) ^ 2 *\n    (3 * (1 + (n : ℚ) ^ 2) - 2 * (2 + (n : ℚ) ^ 2) * ((n % 2 : ℕ) : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every such $n$, the absolute value of the trace of the second exterior power of $M(n)$ equals $a(n)$.",
+      "id": "second-exterior-trace",
+      "lean_fragment": "((|speziaA322844TraceExt 2 (speziaA322844Matrix n)| : ℤ) : ℚ) =\n    speziaA322844Value n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, writing $\\chi_{M(n)}(x)=\\det(xI_n-M(n))$, show that\n$$\n\\left|[x^{n-2}]\\chi_{M(n)}(x)\\right|=a(n).\n$$",
+      "id": "characteristic-coefficient",
+      "lean_fragment": "  if k ≤ n then (-1) ^ k * A.charpoly.coeff (n - k) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $[x^{n-2}]\\chi_{M(n)}(x)$ is also the sum of all principal minors of order $2$.",
+      "id": "principal-minors",
+      "lean_fragment": "A.charpoly.coeff (n - k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89a94f53f68abec29774092f81e15c9cb6076908",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses the characteristic-coefficient wording supplied by the source. It preserves one-based row parity, natural remainder, and the comparison of an integer magnitude with a rational expression.",
+      "credit": "Stefano Spezia is credited for the first OEIS A322844 conjecture. The author field dates the entry December 28, 2018. The fixed TrureTuring result supplies a proof of the same coefficient formulation.",
+      "motivation": "The identity gives a parity-dependent closed formula for the magnitude of a characteristic coefficient of the integer serpentine matrix at every order greater than one.",
+      "statement": "For a natural number $n>1$, let $M(n)$ be the $n\\times n$ integer matrix whose entries, with $1\\le i,j\\le n$, are\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ odd},\\\\\nni-j+1, & i\\text{ even}.\n\\end{cases}\n$$\nSet\n$$\na(n)=\\frac{n^2}{12}\\left(3(1+n^2)-2(2+n^2)(n\\bmod 2)\\right).\n$$\nShow that for every such $n$, the absolute value of the trace of the second exterior power of $M(n)$ equals $a(n)$. Equivalently, writing $\\chi_{M(n)}(x)=\\det(xI_n-M(n))$, show that\n$$\n\\left|[x^{n-2}]\\chi_{M(n)}(x)\\right|=a(n).\n$$\nThe coefficient $[x^{n-2}]\\chi_{M(n)}(x)$ is also the sum of all principal minors of order $2$.",
+      "title": "Spezia’s conjecture on the second exterior trace of the serpentine matrix"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用原文给出的等价特征系数表述，保留从一开始的行号奇偶、自然数余数以及整数绝对值嵌入有理数后的等式。",
+      "credit": "原猜想归于 Stefano Spezia。OEIS 条目的作者栏日期为 2018 年 12 月 28 日。同一特征系数表述的完整解答来自固定提交中的 TrureTuring 声明。",
+      "motivation": "这个恒等式给出任意阶数大于一的蛇形整数矩阵的指定特征系数绝对值，闭式公式由阶数的奇偶性决定。",
+      "statement": "对自然数 $n>1$，定义 $n\\times n$ 整数矩阵 $M(n)$。对 $1\\le i,j\\le n$，令\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ 为奇数},\\\\\nni-j+1, & i\\text{ 为偶数}.\n\\end{cases}\n$$\n设\n$$\na(n)=\\frac{n^2}{12}\\left(3(1+n^2)-2(2+n^2)(n\\bmod 2)\\right).\n$$\n证明对每个这样的 $n$，$M(n)$ 的二阶外幂的迹的绝对值等于 $a(n)$。等价地，记 $\\chi_{M(n)}(x)=\\det(xI_n-M(n))$，证明\n$$\n\\left|[x^{n-2}]\\chi_{M(n)}(x)\\right|=a(n).\n$$\n其中 $[x^{n-2}]\\chi_{M(n)}(x)$ 也等于所有二阶主子式之和。",
+      "title": "Spezia 关于蛇形矩阵二阶外幂迹的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105007-BD50-spezia-a322844-second-exterior-trace",
+  "review_scope": {
+    "boundary_cases": "Orders zero and one are outside the assertion. Order two is included, with coefficient index zero, sign positive and exactly one principal minor of size two.",
+    "correspondence": {
+      "conclusion": "The absolute value of the second exterior trace equals a(n). The source also gives the degree n−2 characteristic coefficient and the size-two principal-minor sum as equivalent readings.",
+      "correspondence": "Fin values are shifted by one. For k = 2 and n > 1 the signed coefficient definition reduces to the integer coefficient of degree n−2, whose absolute value is cast to the rationals.",
+      "definitions": "Resources used in the statement are the one-based integer serpentine matrix, its monic characteristic polynomial, and the rational formula with natural remainder modulo two.",
+      "hypotheses": "The finite rows and columns range over exactly n positions and the conjecture assumes only that the natural order n is greater than one.",
+      "reviewer": "site-review-hna3UlrAVcKxaTypaAFoJXeeB4qcSVeiYwc2Wf_vyII",
+      "scope": "The review covers the complete first conjecture and its two equivalent expressions. The following COMMENTS item concerns higher exterior powers and is separately tracked.",
+      "source_statement": "OEIS A322844 revision 68, COMMENTS first conjecture and the sequence formula in the heading, for all natural matrix orders greater than one."
+    },
+    "dependencies": "The frozen target imports Mathlib. Source correspondence uses the degree-two characteristic coefficient and principal-minor convention. The proof wrapper uses the separately credited fixed TrureTuring declaration.",
+    "domains": "Natural numbers index the matrix order and the remainder. Matrix entries and the characteristic coefficient lie in the integers, and the final equality is in the rationals.",
+    "nonvacuity": "Orders two and three satisfy the guard and realize both parity cases for the remainder. Within each such matrix, the first two rows exercise both entry formulas.",
+    "preparer": "site-publication-89a94f53f68abec29774092f81e15c9cb6076908",
+    "reviewer": "site-review-hna3UlrAVcKxaTypaAFoJXeeB4qcSVeiYwc2Wf_vyII",
+    "source_sha256": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572",
+    "target_digest": "030acf8d698f44f1bbf652d8cd0afc68cf75232f5178ce2dd9638dc5df7de087"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "A322844, revision 68, COMMENTS (%C), first item under “Conjectures”, beginning “For n > 1, a(n) is the absolute value of the trace of the 2nd exterior power”. The sequence definition is in the entry heading.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia posed the first A322844 conjecture in the COMMENTS. TrureTuring proves the full identity for every natural number n > 1 in D5.S3.Quantum.Matrix.SpeziaSerpentineSecondExteriorTrace.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, using the source’s equivalent characteristic-coefficient formulation.",
+    "revision": "89a94f53f68abec29774092f81e15c9cb6076908",
+    "sha256": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572"
+  },
+  "source_digest": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572",
+  "sources": {
+    "README.md": {
+      "sha256": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def speziaA322844TraceExt {R : Type*} [CommRing R] {n : ℕ}\n    (k : ℕ) (A : Matrix (Fin n) (Fin n) R) : R :=\n  if k ≤ n then (-1) ^ k * A.charpoly.coeff (n - k) else 0\n\ndef speziaA322844Matrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  if Odd (i.val + 1) then\n    ((j.val : ℤ) + 1) + (n : ℤ) * (((i.val : ℤ) + 1) - 1)\n  else\n    (n : ℤ) * ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1) + 1\n\ndef speziaA322844Value (n : ℕ) : ℚ :=\n  (1 / 12 : ℚ) * (n : ℚ) ^ 2 *\n    (3 * (1 + (n : ℚ) ^ 2) - 2 * (2 + (n : ℚ) ^ 2) * ((n % 2 : ℕ) : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → ((|speziaA322844TraceExt 2 (speziaA322844Matrix n)| : ℤ) : ℚ) =\n    speziaA322844Value n\n",
+    "state": "preparing",
+    "target_digest": "030acf8d698f44f1bbf652d8cd0afc68cf75232f5178ce2dd9638dc5df7de087"
+  },
+  "target_id": "proposition"
+}
