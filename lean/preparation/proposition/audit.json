@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes the orders zero and one and includes order two, the smallest size with a second exterior power here.",
+      "clause": "natural-orders",
+      "conclusion": "For each order satisfying the guard, the integer trace magnitude cast to the rationals equals the source formula.",
+      "definitions": "The source order n is the size of the square matrix. Lean represents that order by a natural number.",
+      "dependencies": "The domain and inequality use the standard natural-number order, with the matrix size depending on the same n.",
+      "hypotheses": "The only restriction on the order is n greater than one, written as 1 < n in Lean.",
+      "nonvacuity": "The natural order two satisfies the strict inequality, and arbitrarily large natural orders also satisfy it.",
+      "quantifiers": "The claim ranges over every natural order n and keeps the universal quantifier outside the implication.",
+      "scope_and_credit": "This is the order restriction in Spezia’s first A322844 conjecture. The higher exterior-trace conjecture has its own statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift takes Fin endpoints to one and n. Row one uses the increasing branch and row two the decreasing branch.",
+      "clause": "serpentine-matrix",
+      "conclusion": "Every entry of the Lean matrix agrees with the corresponding entry of the source serpentine matrix.",
+      "definitions": "Adding one to each Fin value gives the source indices. The odd branch is j + n(i−1), and the even branch is ni−j+1.",
+      "dependencies": "The definition uses Fin n for the two axes, Odd for the row test, and integer addition, subtraction and multiplication.",
+      "hypotheses": "Parity is tested on the one-based row index. The entry expressions use integer arithmetic after converting the indices.",
+      "nonvacuity": "Both parity branches occur already at order two, and both index positions exist there for either row.",
+      "quantifiers": "For each permitted order, both indices independently range over the entire set of n positions.",
+      "scope_and_credit": "Spezia gives both branches in the first A322844 comment and points to A317614 for the same matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At even orders the remainder term vanishes. At odd orders it uses remainder one. Order two is within the claimed range.",
+      "clause": "sequence-formula",
+      "conclusion": "The right-hand side retains the negative correction term, both occurrences of n squared inside the parentheses, and the factor n squared over twelve.",
+      "definitions": "The coefficient 1/12 and the polynomial operations are rational. Lean computes n mod 2 in the naturals before casting the remainder.",
+      "dependencies": "The formula uses rational arithmetic and the standard natural remainder, with no assumption that natural division is exact.",
+      "hypotheses": "Division has the fixed nonzero denominator twelve, and the natural remainder modulo two requires no additional hypothesis.",
+      "nonvacuity": "Orders two and three realize the even and odd branches of the expression within the asserted domain.",
+      "quantifiers": "The formula defines one value for each natural order and is used in the identity for all orders greater than one.",
+      "scope_and_credit": "This is the sequence expression printed in the heading of the historical A322844 entry attributed to Spezia.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum order two, the trace is taken from the constant coefficient because the degree n−2 is zero.",
+      "clause": "second-exterior-trace",
+      "conclusion": "Lean takes the absolute value of the integer trace, casts that magnitude to the rationals, and equates it with a(n).",
+      "definitions": "The source identifies the second exterior trace with the characteristic coefficient of degree n−2. Lean uses that expression for the trace.",
+      "dependencies": "The interpretation uses the source’s characteristic-coefficient equivalence. The frozen target needs Mathlib matrix charpoly and integer absolute value.",
+      "hypotheses": "The natural order satisfies 1 < n, so the fixed exterior degree two lies within the matrix dimension.",
+      "nonvacuity": "Order two is admitted and the equality there constrains the magnitude of a genuine integer matrix invariant.",
+      "quantifiers": "There is one equality for every admissible matrix order, with the exterior degree fixed at two throughout.",
+      "scope_and_credit": "The positive equality is Spezia’s first conjecture. The previously supplied TrureTuring result covers the full natural-order range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order two the coefficient index is zero. The zero branch for degrees exceeding the dimension is never selected here.",
+      "clause": "characteristic-coefficient",
+      "conclusion": "On this domain the trace expression equals the characteristic coefficient itself, so their integer magnitudes agree.",
+      "definitions": "The manuscript fixes the monic convention det(xI_n−M(n)). Lean takes the indicated coefficient of Matrix.charpoly.",
+      "dependencies": "The correspondence uses the characteristic-polynomial convention and the even-degree sign rule recorded in the source.",
+      "hypotheses": "Order greater than one guarantees 2 ≤ n. The active branch has sign (−1)^2 = 1 and a genuine natural difference n−2.",
+      "nonvacuity": "The coefficient is defined for every permitted order and already gives a constant-term expression for order two.",
+      "quantifiers": "For each permitted order, the comparison uses the single coefficient indexed by n−2, with the degree variable instantiated at two.",
+      "scope_and_credit": "Spezia explicitly lists this coefficient formulation as equivalent to the second exterior-trace statement in the first comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two there is exactly one principal minor of size two, given by the determinant of the full matrix.",
+      "clause": "principal-minors",
+      "conclusion": "The degree n−2 coefficient is the full principal-minor sum, and the conjecture takes the absolute value after forming this sum.",
+      "definitions": "Each order-two principal minor is the determinant of the submatrix using the same two indices for rows and columns.",
+      "dependencies": "The mathematical reading uses the standard principal-minor expansion for the characteristic polynomial. The target represents it by the coefficient.",
+      "hypotheses": "For the monic characteristic polynomial and order at least two, the principal-minor coefficient carries sign (−1)^2 = 1.",
+      "nonvacuity": "A dimension of at least two ensures the family of principal index pairs contains at least one element.",
+      "quantifiers": "The sum includes every pair of distinct indices as a two-element principal index set, for each permitted order.",
+      "scope_and_credit": "Spezia presents the principal-minor sum as a third reading of the first conjecture, in the same COMMENTS item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77d2ad2427a35641f3f7458d33f30b2ef54d0c5bc58519c69bd4afa34c0acbda",
+  "repository": "lean4human/L4H-20261210-105007-BD50-spezia-a322844-second-exterior-trace",
+  "reviewer_operation": "site-review-hna3UlrAVcKxaTypaAFoJXeeB4qcSVeiYwc2Wf_vyII",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A322844 heading supplies the defining rational formula. The first COMMENTS conjecture fixes n > 1, gives both one-based matrix-entry branches, and asserts the magnitude of the second exterior trace. The same comment gives the degree n−2 characteristic coefficient and the sum of all order-two principal minors as equivalent readings. The frozen README and Lean target preserve those definitions, the guard, and the positive equality. The following COMMENTS item, on higher exterior powers, is a separate conjecture.",
+  "source_digest": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572",
+  "target_id": "proposition"
+}

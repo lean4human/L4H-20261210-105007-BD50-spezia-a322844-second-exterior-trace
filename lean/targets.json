@@ -24,6 +24,30 @@
           "value": "这一猜想用一个依赖阶数奇偶性的闭式公式，给出任意阶数大于一的蛇形矩阵的二阶主子式之和的绝对值。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders zero and one are outside the assertion. Order two is included, with coefficient index zero, sign positive and exactly one principal minor of size two.",
+        "correspondence": {
+          "conclusion": "The absolute value of the second exterior trace equals a(n). The source also gives the degree n−2 characteristic coefficient and the size-two principal-minor sum as equivalent readings.",
+          "correspondence": "Fin values are shifted by one. For k = 2 and n > 1 the signed coefficient definition reduces to the integer coefficient of degree n−2, whose absolute value is cast to the rationals.",
+          "definitions": "Resources used in the statement are the one-based integer serpentine matrix, its monic characteristic polynomial, and the rational formula with natural remainder modulo two.",
+          "hypotheses": "The finite rows and columns range over exactly n positions and the conjecture assumes only that the natural order n is greater than one.",
+          "reviewer": "site-review-hna3UlrAVcKxaTypaAFoJXeeB4qcSVeiYwc2Wf_vyII",
+          "scope": "The review covers the complete first conjecture and its two equivalent expressions. The following COMMENTS item concerns higher exterior powers and is separately tracked.",
+          "source_statement": "OEIS A322844 revision 68, COMMENTS first conjecture and the sequence formula in the heading, for all natural matrix orders greater than one."
+        },
+        "dependencies": "The frozen target imports Mathlib. Source correspondence uses the degree-two characteristic coefficient and principal-minor convention. The proof wrapper uses the separately credited fixed TrureTuring declaration.",
+        "domains": "Natural numbers index the matrix order and the remainder. Matrix entries and the characteristic coefficient lie in the integers, and the final equality is in the rationals.",
+        "evidence": {
+          "audit_sha256": "08c58f8d6c7972e49e02355c8c05d5497aa9b5af7dda9a4e8f3dc5a4cadd33f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77d2ad2427a35641f3f7458d33f30b2ef54d0c5bc58519c69bd4afa34c0acbda"
+        },
+        "nonvacuity": "Orders two and three satisfy the guard and realize both parity cases for the remainder. Within each such matrix, the first two rows exercise both entry formulas.",
+        "preparer": "site-publication-89a94f53f68abec29774092f81e15c9cb6076908",
+        "reviewer": "site-review-hna3UlrAVcKxaTypaAFoJXeeB4qcSVeiYwc2Wf_vyII",
+        "source_sha256": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572",
+        "target_digest": "030acf8d698f44f1bbf652d8cd0afc68cf75232f5178ce2dd9638dc5df7de087"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "89a94f53f68abec29774092f81e15c9cb6076908",
         "sha256": "3caf2435467b5b2974f46918f14d1a2559f03a9de999611ce3351e288b1ac572"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "030acf8d698f44f1bbf652d8cd0afc68cf75232f5178ce2dd9638dc5df7de087"
     }
   }
